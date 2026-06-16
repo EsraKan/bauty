@@ -1,0 +1,11 @@
+C:\Users\HP\BeautySalonCRM\backend\BeautySalonCRM.Domain\obj\Debug\net9.0\BeautySalonCRM.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\HP\BeautySalonCRM\backend\BeautySalonCRM.Domain\obj\Debug\net9.0\BeautySalonCRM.Domain.AssemblyInfoInputs.cache
+C:\Users\HP\BeautySalonCRM\backend\BeautySalonCRM.Domain\obj\Debug\net9.0\BeautySalonCRM.Domain.AssemblyInfo.cs
+C:\Users\HP\BeautySalonCRM\backend\BeautySalonCRM.Domain\obj\Debug\net9.0\BeautySalonCRM.Domain.csproj.CoreCompileInputs.cache
+C:\Users\HP\BeautySalonCRM\backend\BeautySalonCRM.Domain\bin\Debug\net9.0\BeautySalonCRM.Domain.deps.json
+C:\Users\HP\BeautySalonCRM\backend\BeautySalonCRM.Domain\bin\Debug\net9.0\BeautySalonCRM.Domain.dll
+C:\Users\HP\BeautySalonCRM\backend\BeautySalonCRM.Domain\bin\Debug\net9.0\BeautySalonCRM.Domain.pdb
+C:\Users\HP\BeautySalonCRM\backend\BeautySalonCRM.Domain\obj\Debug\net9.0\BeautySalonCRM.Domain.dll
+C:\Users\HP\BeautySalonCRM\backend\BeautySalonCRM.Domain\obj\Debug\net9.0\refint\BeautySalonCRM.Domain.dll
+C:\Users\HP\BeautySalonCRM\backend\BeautySalonCRM.Domain\obj\Debug\net9.0\BeautySalonCRM.Domain.pdb
+C:\Users\HP\BeautySalonCRM\backend\BeautySalonCRM.Domain\obj\Debug\net9.0\ref\BeautySalonCRM.Domain.dll

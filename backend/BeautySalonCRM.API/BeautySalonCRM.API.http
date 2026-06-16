@@ -1,0 +1,6 @@
+@BeautySalonCRM.API_HostAddress = http://localhost:5282
+
+GET {{BeautySalonCRM.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Beauty Salon CRM</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header class="topbar">
+        <div class="logo">
+            <span class="topbar-icon">✂️</span>
+            <span>Beauty Salon CRM</span>
+        </div>
+        <div class="topbar-user" id="topbarUser"></div>
+    </header>
+
+    <main class="container">
+        <div class="tabs">
+            <button class="tab-button active" data-tab="dashboardTab">Özet</button>
+            <button class="tab-button" data-tab="customersTab">Müşteriler</button>
+            <button class="tab-button" data-tab="appointmentTab">Randevu</button>
+            <button class="tab-button" data-tab="calendarTab">Takvim</button>
+            <button class="tab-button" data-tab="packagesTab">Paketler</button>
+        </div>
+
+        <section id="dashboardTab" class="tab-panel active card">
+            <div class="card-header">
+                <div>
+                    <h2>Genel Bakış</h2>
+                    <p>Günlük ve aylık salon özeti.</p>
+                </div>
+            </div>
+            <div id="dashboardContainer"></div>
+        </section>
+
+        <section id="customersTab" class="tab-panel hidden card">
+            <div class="card-header">
+                <div>
+                    <h2>Müşteriler</h2>
+                    <p>Yeni müşteri ekle ve mevcut müşterileri ara.</p>
+                </div>
+                <input id="customerSearch" type="search" placeholder="Müşteri ara..." />
+            </div>
+
+            <form id="customerForm" class="form-grid">
+                <div>
+                    <label for="customerName">Ad Soyad</label>
+                    <input id="customerName" type="text" placeholder="Örn. Ayşe Yılmaz" required />
+                </div>
+                <div>
+                    <label for="customerPhone">Telefon</label>
+                    <input id="customerPhone" type="text" placeholder="0 555 123 45 67" />
+                </div>
+                <div class="form-actions" style="grid-column: 1 / -1;">
+                    <button type="submit">Kaydet</button>
+                </div>
+            </form>
+
+            <div id="customerMessage" class="message"></div>
+            <div id="customersGrid" class="customer-grid"></div>
+        </section>
+
+        <section id="appointmentTab" class="tab-panel card hidden">
+            <div class="card-header">
+                <div>
+                    <h2>Randevu</h2>
+                    <p>Yeni randevu veya lazer epilasyon paketi oluşturun.</p>
+                </div>
+                <button type="button" class="btn-secondary" id="btnManageServices">⚙️ Hizmetler</button>
+            </div>
+
+            <form id="appointmentForm" novalidate>
+                <div class="appt-sections">
+
+                    <div class="appt-section">
+                        <div class="appt-section-label">1 · Müşteri Seç</div>
+                        <select id="appointmentCustomerSelect"></select>
+                        <div id="selectedCustomerInfo" class="selected-customer-info hidden">
+                            <div class="sci-avatar" id="sciAvatar"></div>
+                            <div class="sci-details">
+                                <span class="sci-name" id="sciName"></span>
+                                <span class="sci-phone" id="sciPhone"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="appt-section">
+                        <div class="appt-section-label">2 · Hizmet Seç</div>
+                        <div id="serviceCategoryTabs" class="svc-cat-tabs"></div>
+                        <div id="serviceTagsGrid" class="svc-tags-grid"></div>
+                        <div id="selectedServiceBadge" class="svc-selected-badge hidden"></div>
+                    </div>
+
+                    <div class="appt-section">
+                        <div class="appt-section-label">3 · Tarih & Detaylar</div>
+                        <div class="appt-details-grid">
+                            <div>
+                                <label for="appointmentDate">Tarih</label>
+                                <input id="appointmentDate" type="date" required />
+                            </div>
+                            <div>
+                                <label for="appointmentTime">Saat</label>
+                                <input id="appointmentTime" type="time" />
+                            </div>
+                            <div>
+                                <label for="appointmentPrice">Fiyat (₺)</label>
+                                <input id="appointmentPrice" type="number" min="0" step="1" placeholder="Hizmetten gelir" />
+                            </div>
+                            <div>
+                                <label for="appointmentNotes">Not</label>
+                                <textarea id="appointmentNotes" rows="2" placeholder="Opsiyonel not"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="appt-form-footer">
+                    <button type="submit" class="btn-appt-primary">Randevu Kaydet</button>
+                    <div id="appointmentMessage" class="message"></div>
+                </div>
+            </form>
+        </section>
+
+        <section id="calendarTab" class="tab-panel card hidden">
+            <div class="cal-tab-header">
+                <div>
+                    <h2>Takvim</h2>
+                    <p>Aylara tıklayarak randevu detaylarını görün.</p>
+                </div>
+                <div class="cal-year-nav">
+                    <button type="button" class="cal-year-arrow" id="calPrevYear">‹</button>
+                    <span id="calYearDisplay" class="cal-year-display">2026</span>
+                    <select id="yearSelect" style="display:none"></select>
+                    <button type="button" class="cal-year-arrow" id="calNextYear">›</button>
+                </div>
+            </div>
+            <div id="calSummaryBar" class="cal-summary-bar"></div>
+            <div id="calendarGrid" class="cal-month-grid"></div>
+        </section>
+
+        <section id="packagesTab" class="tab-panel card hidden">
+            <div class="card-header">
+                <div>
+                    <h2>Paketler</h2>
+                    <p>Lazer epilasyon seans takibi. Randevu sekmesinden Lazer epilasyon seçerek paket oluşturabilirsiniz.</p>
+                </div>
+            </div>
+            <div id="packagesContainer"></div>
+        </section>
+    </main>
+
+    <div id="apptEditModal" class="modal hidden" aria-hidden="true">
+        <div class="modal-content modal-sm">
+            <button id="apptEditModalClose" type="button" class="modal-close">×</button>
+            <h2 id="apptEditModalTitle" class="edit-modal-title"></h2>
+            <form id="apptEditForm">
+                <div class="edit-modal-row">
+                    <div>
+                        <label for="apptEditDate">Tarih</label>
+                        <input id="apptEditDate" type="date" required />
+                    </div>
+                    <div>
+                        <label for="apptEditTime">Saat</label>
+                        <input id="apptEditTime" type="time" />
+                    </div>
+                </div>
+                <div>
+                    <label for="apptEditNotes">Not</label>
+                    <textarea id="apptEditNotes" placeholder="Opsiyonel not"></textarea>
+                </div>
+                <div class="edit-modal-actions">
+                    <button type="submit" class="btn-save-primary">Kaydet</button>
+                    <button type="button" id="apptEditCancel" class="btn-cancel-secondary">İptal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="packageModal" class="modal hidden" aria-hidden="true">
+        <div class="modal-content">
+            <button id="packageModalClose" type="button" class="modal-close">×</button>
+            <div class="card-header">
+                <div>
+                    <h2 id="packageModalTitle"></h2>
+                    <p id="packageModalSubtitle"></p>
+                </div>
+            </div>
+            <div id="packageModalBody"></div>
+        </div>
+    </div>
+
+    <div id="servicesModal" class="modal hidden" aria-hidden="true">
+        <div class="modal-content svm-modal-content">
+            <div class="svm-header">
+                <div class="svm-header-left">
+                    <div class="svm-header-icon">⚙️</div>
+                    <div>
+                        <h2 class="svm-title">Hizmetleri Yönet</h2>
+                        <p class="svm-subtitle">Fiyat güncelle · Yeni hizmet ekle · Sil</p>
+                    </div>
+                </div>
+                <button id="servicesModalClose" type="button" class="svm-close-btn">×</button>
+            </div>
+            <div id="servicesModalBody" class="svm-body"></div>
+        </div>
+    </div>
+
+    <div id="monthModal" class="modal hidden" aria-hidden="true">
+        <div class="modal-content cal-modal-content">
+            <div class="cal-modal-header">
+                <div class="cal-modal-header-text">
+                    <h2 id="monthModalTitle" class="cal-modal-title"></h2>
+                    <p id="monthModalSubtitle" class="cal-modal-subtitle"></p>
+                </div>
+                <button id="monthModalClose" type="button" class="cal-modal-close-btn">×</button>
+            </div>
+            <div id="monthModalBody" class="cal-modal-body"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Giriş yapılmamışsa login sayfasına yönlendir
+        if (!localStorage.getItem('beauty_salon_token')) {
+            window.location.href = '/login.html';
+        }
+    </script>
+</body>
+</html>

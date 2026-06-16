@@ -1,0 +1,11 @@
+C:\Users\HP\BeautySalonCRM\backend\BeautySalonCRM.Shared\bin\Debug\net9.0\BeautySalonCRM.Shared.deps.json
+C:\Users\HP\BeautySalonCRM\backend\BeautySalonCRM.Shared\bin\Debug\net9.0\BeautySalonCRM.Shared.dll
+C:\Users\HP\BeautySalonCRM\backend\BeautySalonCRM.Shared\bin\Debug\net9.0\BeautySalonCRM.Shared.pdb
+C:\Users\HP\BeautySalonCRM\backend\BeautySalonCRM.Shared\obj\Debug\net9.0\BeautySalonCRM.Shared.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\HP\BeautySalonCRM\backend\BeautySalonCRM.Shared\obj\Debug\net9.0\BeautySalonCRM.Shared.AssemblyInfoInputs.cache
+C:\Users\HP\BeautySalonCRM\backend\BeautySalonCRM.Shared\obj\Debug\net9.0\BeautySalonCRM.Shared.AssemblyInfo.cs
+C:\Users\HP\BeautySalonCRM\backend\BeautySalonCRM.Shared\obj\Debug\net9.0\BeautySalonCRM.Shared.csproj.CoreCompileInputs.cache
+C:\Users\HP\BeautySalonCRM\backend\BeautySalonCRM.Shared\obj\Debug\net9.0\BeautySalonCRM.Shared.dll
+C:\Users\HP\BeautySalonCRM\backend\BeautySalonCRM.Shared\obj\Debug\net9.0\refint\BeautySalonCRM.Shared.dll
+C:\Users\HP\BeautySalonCRM\backend\BeautySalonCRM.Shared\obj\Debug\net9.0\BeautySalonCRM.Shared.pdb
+C:\Users\HP\BeautySalonCRM\backend\BeautySalonCRM.Shared\obj\Debug\net9.0\ref\BeautySalonCRM.Shared.dll

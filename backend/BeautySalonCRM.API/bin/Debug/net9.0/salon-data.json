@@ -1,0 +1,32 @@
+{
+  "Customers": [
+    {
+      "Id": "a100e475-ea1b-481e-91c0-b80d78e5389a",
+      "FullName": "esra",
+      "Phone": "05312186204",
+      "CreatedAt": "2026-06-15T14:37:06.8886358Z"
+    },
+    {
+      "Id": "4c0c4530-b4e8-498c-a6e5-e4ae3dd7c3e1",
+      "FullName": "fatma",
+      "Phone": "11111111111111111111",
+      "CreatedAt": "2026-06-15T14:38:44.1200765Z"
+    }
+  ],
+  "Appointments": [
+    {
+      "Id": "0dd7cbb4-7e10-4b41-b25c-1ed2f2df7eea",
+      "CustomerId": "4c0c4530-b4e8-498c-a6e5-e4ae3dd7c3e1",
+      "ServiceId": "beb8f5c6-e8b3-4d45-bd1a-7c5a1c49e30d",
+      "Date": "2026-07-16T21:00:00Z",
+      "Notes": "2.seans lazer"
+    },
+    {
+      "Id": "2ffc4bf4-60e3-41b3-9ab1-348cdd69a082",
+      "CustomerId": "4c0c4530-b4e8-498c-a6e5-e4ae3dd7c3e1",
+      "ServiceId": "d0a5bea2-1d4b-4d26-9b6e-89f9c3f36b40",
+      "Date": "2026-06-26T21:00:00Z",
+      "Notes": "cilt bak\u0131m\u0131 soyulma"
+    }
+  ]
+}

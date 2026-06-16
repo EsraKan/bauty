@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Giriş — Beauty Salon CRM</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #6B46C1 0%, #9333ea 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 20px;
+            padding: 48px 40px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.25);
+        }
+
+        .login-logo {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .login-logo-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: #6B46C1;
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .login-logo h1 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #1f2937;
+        }
+
+        .login-logo p {
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-top: 4px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 6px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid #d1d5db;
+            border-radius: 10px;
+            font-size: 1rem;
+            color: #1f2937;
+            background: #f9fafb;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #6B46C1;
+            box-shadow: 0 0 0 3px rgba(107, 70, 193, 0.15);
+            background: white;
+        }
+
+        input.error {
+            border-color: #ef4444;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 13px;
+            background: #6B46C1;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            margin-top: 8px;
+        }
+
+        .btn-login:hover { background: #5a37a8; }
+        .btn-login:active { transform: scale(0.98); }
+        .btn-login:disabled { background: #9ca3af; cursor: not-allowed; }
+
+        .error-msg {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #b91c1c;
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-size: 0.875rem;
+            margin-top: 16px;
+            display: none;
+        }
+
+        .error-msg.visible { display: block; }
+
+        .spinner {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 2.5px solid rgba(255,255,255,0.4);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            vertical-align: middle;
+            margin-right: 6px;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <div class="login-logo">
+            <div class="login-logo-icon">✂️</div>
+            <h1>Beauty Salon CRM</h1>
+            <p>Hesabınıza giriş yapın</p>
+        </div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="email">E-posta</label>
+                <input id="email" type="email" placeholder="ornek@salon.com" autocomplete="email" required />
+            </div>
+            <div class="form-group">
+                <label for="password">Şifre</label>
+                <input id="password" type="password" placeholder="••••••••" autocomplete="current-password" required />
+            </div>
+            <button type="submit" class="btn-login" id="loginBtn">Giriş Yap</button>
+        </form>
+
+        <div class="error-msg" id="errorMsg"></div>
+    </div>
+
+    <script>
+        // Zaten giriş yapılmışsa ana sayfaya yönlendir
+        if (localStorage.getItem('beauty_salon_token')) {
+            window.location.href = '/';
+        }
+
+        const form = document.getElementById('loginForm');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const loginBtn = document.getElementById('loginBtn');
+        const errorMsg = document.getElementById('errorMsg');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            errorMsg.classList.remove('visible');
+            emailInput.classList.remove('error');
+            passwordInput.classList.remove('error');
+
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = '<span class="spinner"></span>Giriş yapılıyor...';
+
+            try {
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: emailInput.value.trim(),
+                        password: passwordInput.value
+                    })
+                });
+
+                if (!response.ok) {
+                    const data = await response.json().catch(() => ({}));
+                    throw new Error(data.detail || data.message || 'E-posta veya şifre hatalı.');
+                }
+
+                const data = await response.json();
+                localStorage.setItem('beauty_salon_token', data.token);
+                localStorage.setItem('beauty_salon_user', JSON.stringify({
+                    userId: data.userId,
+                    email: data.email,
+                    fullName: data.fullName,
+                    role: data.role,
+                    roles: data.roles
+                }));
+
+                window.location.href = '/';
+            } catch (err) {
+                errorMsg.textContent = err.message;
+                errorMsg.classList.add('visible');
+                passwordInput.value = '';
+                passwordInput.classList.add('error');
+                passwordInput.focus();
+            } finally {
+                loginBtn.disabled = false;
+                loginBtn.textContent = 'Giriş Yap';
+            }
+        });
+    </script>
+</body>
+</html>
